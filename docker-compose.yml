@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3003:3000"
+    volumes:
+      - sqlite_data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_URL=/app/data/learning.db
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
