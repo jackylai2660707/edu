@@ -1,0 +1,94 @@
+{
+  "id": "cybersecurity-101",
+  "title_zh": "資訊安全入門",
+  "title_en": "Cybersecurity 101",
+  "description_zh": "學習基本資安概念、常見威脅類型與防護策略，保護數位資產安全。",
+  "description_en": "Learn basic cybersecurity concepts, common threats, and protection strategies.",
+  "total_points": 350,
+  "lessons": [
+    {
+      "id": "lesson-1",
+      "title_zh": "第一章：常見網路攻擊類型",
+      "title_en": "Chapter 1: Common Cyber Attacks",
+      "content_zh": "# 常見網路攻擊類型\n\n了解攻擊手法是防禦的第一步。以下是最常見的網路威脅類型。\n\n## 1. 網路釣魚（Phishing）\n\n攻擊者偽裝成可信任機構（如銀行、郵局），誘騙受害者提供帳號密碼或個人資料。\n\n**常見手法：**\n- 假冒官方 Email，內含惡意連結\n- 偽造登入頁面（外觀與真實網站相同）\n- 簡訊釣魚（Smishing）\n\n## 2. 惡意軟體（Malware）\n\n| 類型 | 說明 |\n|------|------|\n| 病毒（Virus） | 附著於正常程式，複製並感染其他檔案 |\n| 勒索軟體（Ransomware） | 加密受害者資料，要求贖金 |\n| 木馬（Trojan） | 偽裝成正常軟體，暗中執行惡意行為 |\n| 間諜軟體（Spyware） | 竊取使用者活動與個人資料 |\n\n## 3. 中間人攻擊（Man-in-the-Middle, MitM）\n\n攻擊者介入通訊雙方之間，攔截或篡改傳輸中的資料。\n\n```\n使用者 ←→ [攻擊者] ←→ 伺服器\n```\n\n## 4. DDoS 攻擊（分散式阻斷服務）\n\n攻擊者操控大量受感染裝置（殭屍網路）同時向目標伺服器發送請求，造成服務癱瘓。\n\n## 5. SQL 注入（SQL Injection）\n\n攻擊者在輸入欄位插入惡意 SQL 語法，操控後端資料庫：\n\n```sql\n-- 惡意輸入\n' OR '1'='1\n-- 產生的 SQL\nSELECT * FROM users WHERE username='' OR '1'='1'\n```",
+      "content_en": "# Common Cyber Attacks\n\nUnderstanding attack techniques is the first step in defense. Here are the most common types of cyber threats.\n\n## 1. Phishing\n\nAttackers impersonate trusted entities (e.g., banks, government agencies) to trick victims into revealing credentials or personal information.\n\n**Common techniques:**\n- Fake official emails with malicious links\n- Spoofed login pages (visually identical to real sites)\n- SMS phishing (Smishing)\n\n## 2. Malware\n\n| Type | Description |\n|------|-------------|\n| Virus | Attaches to legitimate programs and replicates to infect other files |\n| Ransomware | Encrypts victim's data and demands payment for decryption |\n| Trojan | Disguises as legitimate software while performing malicious actions |\n| Spyware | Secretly collects user activity and personal data |\n\n## 3. Man-in-the-Middle (MitM) Attack\n\nThe attacker intercepts communication between two parties, eavesdropping or altering data in transit.\n\n```\nUser ←→ [Attacker] ←→ Server\n```\n\n## 4. DDoS Attack (Distributed Denial of Service)\n\nThe attacker controls a large number of compromised devices (a botnet) to flood a target server with requests, causing it to become unavailable.\n\n## 5. SQL Injection\n\nThe attacker inserts malicious SQL syntax into input fields to manipulate the backend database:\n\n```sql\n-- Malicious input\n' OR '1'='1\n-- Resulting SQL\nSELECT * FROM users WHERE username='' OR '1'='1'\n```",
+      "quiz": {
+        "id": "quiz-sec-1",
+        "question_zh": "勒索軟體（Ransomware）的主要危害是什麼？",
+        "question_en": "What is the primary harm caused by ransomware?",
+        "options_zh": [
+          "讓網頁顯示廣告",
+          "加密受害者的資料並索取贖金",
+          "監控使用者的鍵盤輸入",
+          "佔用網路頻寬讓服務變慢"
+        ],
+        "options_en": [
+          "Display advertisements on web pages",
+          "Encrypt the victim's data and demand a ransom",
+          "Monitor the user's keyboard input",
+          "Consume bandwidth to slow down services"
+        ],
+        "correct": 1,
+        "points": 75,
+        "explanation_zh": "正確！勒索軟體會加密受害者的檔案，使其無法存取，然後要求支付贖金（通常是加密貨幣）才提供解密金鑰。",
+        "explanation_en": "Correct! Ransomware encrypts the victim's files, making them inaccessible, then demands payment (usually in cryptocurrency) in exchange for the decryption key."
+      }
+    },
+    {
+      "id": "lesson-2",
+      "title_zh": "第二章：密碼安全與雙因素驗證",
+      "title_en": "Chapter 2: Password Security & 2FA",
+      "content_zh": "# 密碼安全\n\n弱密碼是帳號遭入侵最常見的原因之一。建立強健的密碼習慣至關重要。\n\n## 強密碼的特徵\n\n| 特徵 | 說明 |\n|------|------|\n| 長度 | 至少 12 個字元 |\n| 複雜度 | 混合大小寫字母、數字、特殊符號 |\n| 唯一性 | 每個帳號使用不同密碼 |\n| 無個人資訊 | 避免生日、姓名、電話 |\n\n## 弱密碼範例 vs 強密碼範例\n\n```\n弱密碼：password123、abc123、john1990\n強密碼：T$7mK#qR2@nL！、blue-river-42-sunset\n```\n\n## 常見密碼攻擊手法\n\n- **暴力破解（Brute Force）**：逐一嘗試所有可能的組合\n- **字典攻擊（Dictionary Attack）**：使用常見密碼清單嘗試\n- **憑證填充（Credential Stuffing）**：使用外洩的帳密清單嘗試登入其他服務\n\n## 密碼管理器\n\n使用密碼管理器（如 Bitwarden、1Password）可以：\n- 為每個網站生成高強度隨機密碼\n- 安全儲存所有密碼\n- 自動填入登入資訊\n\n## 雙因素驗證（2FA / Two-Factor Authentication）\n\n2FA 在密碼之外加上第二層驗證，即使密碼外洩也能保護帳號。\n\n**三種驗證因素：**\n1. **你知道的**（Knowledge）：密碼、PIN\n2. **你擁有的**（Possession）：手機 OTP、實體安全金鑰\n3. **你本身的**（Inherence）：指紋、臉部辨識\n\n**常見 2FA 類型：**\n- 簡訊 OTP（安全性較低，可能遭 SIM 卡劫持）\n- 驗證器應用程式（Google Authenticator、Authy）\n- 實體安全金鑰（YubiKey）",
+      "content_en": "# Password Security\n\nWeak passwords are one of the most common reasons accounts get compromised. Building strong password habits is essential.\n\n## Characteristics of a Strong Password\n\n| Characteristic | Description |\n|----------------|-------------|\n| Length | At least 12 characters |\n| Complexity | Mix of uppercase, lowercase, numbers, and special characters |\n| Uniqueness | Different password for every account |\n| No personal info | Avoid birthdays, names, phone numbers |\n\n## Weak vs Strong Password Examples\n\n```\nWeak:   password123, abc123, john1990\nStrong: T$7mK#qR2@nL!, blue-river-42-sunset\n```\n\n## Common Password Attack Methods\n\n- **Brute Force**: Tries every possible combination systematically\n- **Dictionary Attack**: Uses a list of commonly used passwords\n- **Credential Stuffing**: Uses leaked username/password pairs to try logging into other services\n\n## Password Managers\n\nUsing a password manager (e.g., Bitwarden, 1Password) allows you to:\n- Generate strong, random passwords for every site\n- Store all passwords securely\n- Autofill login credentials\n\n## Two-Factor Authentication (2FA)\n\n2FA adds a second layer of verification beyond your password — even if your password is stolen, your account stays protected.\n\n**Three authentication factors:**\n1. **Something you know** (Knowledge): password, PIN\n2. **Something you have** (Possession): phone OTP, physical security key\n3. **Something you are** (Inherence): fingerprint, face recognition\n\n**Common 2FA types:**\n- SMS OTP (lower security, vulnerable to SIM swapping)\n- Authenticator apps (Google Authenticator, Authy)\n- Physical security keys (YubiKey)",
+      "quiz": {
+        "id": "quiz-sec-2",
+        "question_zh": "以下哪種做法最能有效保護你的網路帳號安全？",
+        "question_en": "Which of the following practices best protects your online accounts?",
+        "options_zh": [
+          "所有帳號使用同一組強密碼以便記憶",
+          "密碼包含生日以避免忘記",
+          "為每個帳號設定不同密碼並啟用雙因素驗證",
+          "定期更換密碼但使用簡單好記的組合"
+        ],
+        "options_en": [
+          "Use the same strong password for all accounts for easy recall",
+          "Include your birthday in the password so you don't forget it",
+          "Use a unique password for each account and enable two-factor authentication",
+          "Change passwords regularly but keep them simple and memorable"
+        ],
+        "correct": 2,
+        "points": 100,
+        "explanation_zh": "正確！每個帳號使用獨立的密碼可防止單一外洩擴散到其他帳號，搭配 2FA 則能在密碼外洩時提供第二層保護。",
+        "explanation_en": "Correct! Using a unique password per account prevents a single breach from compromising other accounts. Adding 2FA provides a second layer of protection even when a password is stolen."
+      }
+    },
+    {
+      "id": "lesson-3",
+      "title_zh": "第三章：防火牆與加密基礎",
+      "title_en": "Chapter 3: Firewalls & Encryption",
+      "content_zh": "# 防火牆（Firewall）\n\n防火牆是網路安全的第一道防線，根據預定規則監控並控制進出的網路流量。\n\n## 防火牆類型\n\n| 類型 | 說明 |\n|------|------|\n| 封包過濾（Packet Filter） | 根據來源/目標 IP、埠號過濾 |\n| 狀態檢測（Stateful）| 追蹤連線狀態，識別非法封包 |\n| 應用層（WAF） | 檢查 HTTP 請求，防護 SQL 注入等攻擊 |\n| 下一代防火牆（NGFW） | 整合深度封包檢測、IPS、應用識別 |\n\n## 防火牆規則範例\n\n```\n允許：來源任意 → 目標本機 → 埠 443 (HTTPS)\n允許：來源任意 → 目標本機 → 埠 80  (HTTP)\n拒絕：來源任意 → 目標本機 → 埠 22  (SSH) [非白名單 IP]\n拒絕：其他所有流量（預設拒絕）\n```\n\n# 加密（Encryption）\n\n加密將明文資料轉換為只有持有金鑰者才能解讀的密文，保護資料機密性。\n\n## 對稱加密 vs 非對稱加密\n\n| 特性 | 對稱加密 | 非對稱加密 |\n|------|----------|------------|\n| 金鑰 | 加解密使用同一把 | 公鑰加密，私鑰解密 |\n| 速度 | 較快 | 較慢 |\n| 代表算法 | AES-256 | RSA、ECC |\n| 應用 | 加密大量資料 | 金鑰交換、數位簽章 |\n\n## HTTPS 如何運作\n\n```\n1. 瀏覽器連線至 https://example.com\n2. 伺服器提供 SSL/TLS 憑證（含公鑰）\n3. 瀏覽器驗證憑證有效性\n4. 雙方透過非對稱加密協商對稱金鑰（TLS 握手）\n5. 後續通訊使用對稱加密（速度較快）\n```\n\n## 雜湊函數（Hash Function）\n\n雜湊函數將任意資料轉換為固定長度的摘要，具有單向性（無法還原）：\n\n```\nSHA-256(\"password\") → 5e884898da...\nSHA-256(\"Password\") → 8be3c9d0f4...  ← 完全不同\n```\n\n常用於密碼儲存（搭配 salt）、資料完整性驗證。",
+      "content_en": "# Firewall\n\nA firewall is the first line of network defense — it monitors and controls incoming and outgoing network traffic based on predefined rules.\n\n## Firewall Types\n\n| Type | Description |\n|------|-------------|\n| Packet Filter | Filters by source/destination IP and port number |\n| Stateful Inspection | Tracks connection state to identify illegitimate packets |\n| Web Application Firewall (WAF) | Inspects HTTP requests to block SQL injection and similar attacks |\n| Next-Generation Firewall (NGFW) | Integrates deep packet inspection, IPS, and application awareness |\n\n## Example Firewall Rules\n\n```\nAllow: any source → local host → port 443 (HTTPS)\nAllow: any source → local host → port 80  (HTTP)\nDeny:  any source → local host → port 22  (SSH) [non-whitelisted IPs]\nDeny:  all other traffic (default deny)\n```\n\n# Encryption\n\nEncryption converts plaintext data into ciphertext that only those with the correct key can read, protecting data confidentiality.\n\n## Symmetric vs Asymmetric Encryption\n\n| Feature | Symmetric | Asymmetric |\n|---------|-----------|------------|\n| Keys | Same key for encrypt and decrypt | Public key encrypts, private key decrypts |\n| Speed | Faster | Slower |\n| Algorithms | AES-256 | RSA, ECC |\n| Use Cases | Encrypting large data volumes | Key exchange, digital signatures |\n\n## How HTTPS Works\n\n```\n1. Browser connects to https://example.com\n2. Server presents SSL/TLS certificate (contains public key)\n3. Browser validates the certificate\n4. Both sides use asymmetric encryption to negotiate a symmetric key (TLS handshake)\n5. Subsequent communication uses symmetric encryption (faster)\n```\n\n## Hash Functions\n\nA hash function converts arbitrary data into a fixed-length digest. It is one-way — the original data cannot be recovered:\n\n```\nSHA-256(\"password\") → 5e884898da...\nSHA-256(\"Password\") → 8be3c9d0f4...  ← completely different\n```\n\nCommonly used for password storage (with salt) and data integrity verification.",
+      "quiz": {
+        "id": "quiz-sec-3",
+        "question_zh": "HTTPS 相較於 HTTP 的主要安全優勢是什麼？",
+        "question_en": "What is the primary security advantage of HTTPS over HTTP?",
+        "options_zh": [
+          "HTTPS 讓網頁載入速度更快",
+          "HTTPS 使用加密保護傳輸中的資料，防止竊聽與篡改",
+          "HTTPS 可以阻擋所有類型的網路攻擊",
+          "HTTPS 不需要伺服器憑證即可使用"
+        ],
+        "options_en": [
+          "HTTPS makes web pages load faster",
+          "HTTPS uses encryption to protect data in transit, preventing eavesdropping and tampering",
+          "HTTPS blocks all types of cyber attacks",
+          "HTTPS does not require a server certificate"
+        ],
+        "correct": 1,
+        "points": 100,
+        "explanation_zh": "正確！HTTPS 透過 TLS/SSL 加密在瀏覽器與伺服器之間傳輸的資料，確保第三方無法竊聽或篡改通訊內容。",
+        "explanation_en": "Correct! HTTPS uses TLS/SSL to encrypt data transmitted between the browser and server, ensuring that third parties cannot eavesdrop on or tamper with the communication."
+      }
+    }
+  ]
+}

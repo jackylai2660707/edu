@@ -1,0 +1,84 @@
+{
+  "id": "networking-basics",
+  "title_zh": "網路基礎概念",
+  "title_en": "Networking Fundamentals",
+  "description_zh": "了解網路協議、IP 位址、DNS 及基礎網路架構，建立 IT 基礎知識。",
+  "description_en": "Understand network protocols, IP addresses, DNS, and basic network architecture.",
+  "total_points": 300,
+  "lessons": [
+    {
+      "id": "lesson-1",
+      "title_zh": "第一章：IP 位址與子網路遮罩",
+      "title_en": "Chapter 1: IP Addresses & Subnets",
+      "content_zh": "# IP 位址 (IP Address)\n\nIP 位址是網路裝置的唯一識別碼，就像網路世界中的「門牌號碼」。\n\n## IPv4 格式\n\nIPv4 由 4 組數字組成，每組範圍為 0–255，以點分隔：\n\n```\n192.168.1.100\n```\n\n## 常見 IP 類別\n\n| 類別 | 範圍 | 用途 |\n|------|------|------|\n| A 類 | 1.0.0.0 – 126.255.255.255 | 大型企業網路 |\n| B 類 | 128.0.0.0 – 191.255.255.255 | 中型企業網路 |\n| C 類 | 192.0.0.0 – 223.255.255.255 | 小型區域網路 |\n\n## 子網路遮罩 (Subnet Mask)\n\n子網路遮罩決定網路位元與主機位元的分界。常見遮罩：\n\n```\n255.255.255.0  →  /24（最多 254 台主機）\n255.255.0.0    →  /16（最多 65534 台主機）\n255.0.0.0      →  /8 （最多 16777214 台主機）\n```\n\n## 私有 IP 位址範圍\n\n以下範圍保留給內部網路使用，不可在公網路由：\n\n- `10.0.0.0/8`\n- `172.16.0.0/12`\n- `192.168.0.0/16`",
+      "content_en": "# IP Address\n\nAn IP address is a unique identifier for a network device — like a 'street address' in the digital world.\n\n## IPv4 Format\n\nIPv4 consists of 4 groups of numbers (0–255) separated by dots:\n\n```\n192.168.1.100\n```\n\n## Common IP Classes\n\n| Class | Range | Use Case |\n|-------|-------|----------|\n| A | 1.0.0.0 – 126.255.255.255 | Large enterprise networks |\n| B | 128.0.0.0 – 191.255.255.255 | Medium enterprise networks |\n| C | 192.0.0.0 – 223.255.255.255 | Small local networks |\n\n## Subnet Mask\n\nA subnet mask defines the boundary between the network portion and the host portion of an IP address. Common masks:\n\n```\n255.255.255.0  →  /24 (up to 254 hosts)\n255.255.0.0    →  /16 (up to 65,534 hosts)\n255.0.0.0      →  /8  (up to 16,777,214 hosts)\n```\n\n## Private IP Address Ranges\n\nThese ranges are reserved for internal networks and cannot be routed on the public internet:\n\n- `10.0.0.0/8`\n- `172.16.0.0/12`\n- `192.168.0.0/16`",
+      "quiz": {
+        "id": "quiz-net-1",
+        "question_zh": "下列哪個 IP 位址屬於私有（內部）網路範圍？",
+        "question_en": "Which of the following IP addresses belongs to a private (internal) network range?",
+        "options_zh": ["8.8.8.8", "192.168.1.50", "203.0.113.5", "1.1.1.1"],
+        "options_en": ["8.8.8.8", "192.168.1.50", "203.0.113.5", "1.1.1.1"],
+        "correct": 1,
+        "points": 50,
+        "explanation_zh": "正確！192.168.0.0/16 是保留給私有網路的範圍，192.168.1.50 屬於此範圍，不會出現在公網上。",
+        "explanation_en": "Correct! 192.168.0.0/16 is a reserved private network range. 192.168.1.50 falls within this range and is not routable on the public internet."
+      }
+    },
+    {
+      "id": "lesson-2",
+      "title_zh": "第二章：DNS 與域名解析",
+      "title_en": "Chapter 2: DNS & Domain Resolution",
+      "content_zh": "# DNS（Domain Name System）\n\nDNS 是網際網路的「電話簿」，將人類可讀的域名轉換為 IP 位址。\n\n## 為什麼需要 DNS？\n\n記憶 `142.250.185.46` 比記憶 `google.com` 難得多。DNS 讓我們用易記的名稱存取網站。\n\n## DNS 解析流程\n\n```\n1. 使用者輸入 www.example.com\n2. 瀏覽器查詢本地快取 → 找不到\n3. 查詢作業系統快取 → 找不到\n4. 向 DNS 解析器（通常是 ISP）送出查詢\n5. 解析器向根 DNS 伺服器查詢\n6. 根伺服器回傳 .com TLD 伺服器位址\n7. TLD 伺服器回傳 example.com 的權威 DNS 位址\n8. 權威 DNS 回傳 93.184.216.34\n9. 瀏覽器連線至 93.184.216.34\n```\n\n## 常見 DNS 記錄類型\n\n| 記錄類型 | 用途 |\n|----------|------|\n| A | 域名對應 IPv4 位址 |\n| AAAA | 域名對應 IPv6 位址 |\n| CNAME | 域名別名（指向另一個域名）|\n| MX | 郵件伺服器位址 |\n| TXT | 文字記錄（常用於驗證）|\n\n## 常見公共 DNS 伺服器\n\n- Google DNS：`8.8.8.8` / `8.8.4.4`\n- Cloudflare DNS：`1.1.1.1` / `1.0.0.1`",
+      "content_en": "# DNS (Domain Name System)\n\nDNS is the 'phone book' of the internet — it translates human-readable domain names into IP addresses.\n\n## Why Do We Need DNS?\n\nIt is much harder to remember `142.250.185.46` than `google.com`. DNS lets us access websites using memorable names.\n\n## DNS Resolution Process\n\n```\n1. User types www.example.com\n2. Browser checks local cache → not found\n3. Check OS cache → not found\n4. Query sent to DNS resolver (usually the ISP)\n5. Resolver queries the root DNS servers\n6. Root server returns address of .com TLD server\n7. TLD server returns address of example.com authoritative DNS\n8. Authoritative DNS returns 93.184.216.34\n9. Browser connects to 93.184.216.34\n```\n\n## Common DNS Record Types\n\n| Record Type | Purpose |\n|-------------|----------|\n| A | Maps domain to IPv4 address |\n| AAAA | Maps domain to IPv6 address |\n| CNAME | Domain alias (points to another domain) |\n| MX | Mail server address |\n| TXT | Text record (commonly used for verification) |\n\n## Common Public DNS Servers\n\n- Google DNS: `8.8.8.8` / `8.8.4.4`\n- Cloudflare DNS: `1.1.1.1` / `1.0.0.1`",
+      "quiz": {
+        "id": "quiz-net-2",
+        "question_zh": "DNS 的主要功能是什麼？",
+        "question_en": "What is the primary function of DNS?",
+        "options_zh": [
+          "加密網路流量以確保安全",
+          "將域名轉換為 IP 位址",
+          "分配私有 IP 給區域網路裝置",
+          "管理網路頻寬分配"
+        ],
+        "options_en": [
+          "Encrypt network traffic for security",
+          "Translate domain names into IP addresses",
+          "Assign private IPs to local network devices",
+          "Manage network bandwidth allocation"
+        ],
+        "correct": 1,
+        "points": 75,
+        "explanation_zh": "正確！DNS 的核心功能是域名解析，將 www.example.com 這類名稱轉換為對應的 IP 位址，讓裝置能找到目標伺服器。",
+        "explanation_en": "Correct! The core function of DNS is name resolution — translating names like www.example.com into their corresponding IP addresses so devices can locate the target server."
+      }
+    },
+    {
+      "id": "lesson-3",
+      "title_zh": "第三章：TCP/IP 協議棧",
+      "title_en": "Chapter 3: TCP/IP Protocol Stack",
+      "content_zh": "# TCP/IP 協議棧\n\nTCP/IP 是現代網際網路通訊的核心基礎，由多個層次組成，每層各司其職。\n\n## OSI 七層模型 vs TCP/IP 四層模型\n\n| OSI 層 | TCP/IP 層 | 代表協議 |\n|--------|-----------|----------|\n| 應用層、表現層、會話層 | 應用層 | HTTP, FTP, DNS, SMTP |\n| 傳輸層 | 傳輸層 | TCP, UDP |\n| 網路層 | 網際網路層 | IP, ICMP |\n| 資料鏈結層、實體層 | 網路存取層 | Ethernet, Wi-Fi |\n\n## TCP 與 UDP 比較\n\n| 特性 | TCP | UDP |\n|------|-----|-----|\n| 連線方式 | 需建立連線（三次握手）| 無連線 |\n| 可靠性 | 保證送達，有重傳機制 | 不保證送達 |\n| 速度 | 較慢 | 較快 |\n| 適用場景 | 網頁、電子郵件 | 串流影音、線上遊戲 |\n\n## TCP 三次握手\n\n```\n客戶端          伺服器\n   |--- SYN -------->|\n   |<-- SYN-ACK -----|\n   |--- ACK -------->|\n   （連線建立完成）\n```\n\n## 常見應用層協議與預設埠號\n\n- HTTP：`80`\n- HTTPS：`443`\n- FTP：`21`\n- SSH：`22`\n- SMTP：`25`\n- DNS：`53`",
+      "content_en": "# TCP/IP Protocol Stack\n\nTCP/IP is the foundational framework for modern internet communication, organized into layers where each layer has a specific role.\n\n## OSI 7-Layer Model vs TCP/IP 4-Layer Model\n\n| OSI Layer | TCP/IP Layer | Protocols |\n|-----------|--------------|----------|\n| Application, Presentation, Session | Application | HTTP, FTP, DNS, SMTP |\n| Transport | Transport | TCP, UDP |\n| Network | Internet | IP, ICMP |\n| Data Link, Physical | Network Access | Ethernet, Wi-Fi |\n\n## TCP vs UDP\n\n| Feature | TCP | UDP |\n|---------|-----|-----|\n| Connection | Connection-oriented (3-way handshake) | Connectionless |\n| Reliability | Guaranteed delivery with retransmission | No delivery guarantee |\n| Speed | Slower | Faster |\n| Use Cases | Web browsing, email | Video streaming, online gaming |\n\n## TCP Three-Way Handshake\n\n```\nClient          Server\n   |--- SYN -------->|\n   |<-- SYN-ACK -----|\n   |--- ACK -------->|\n   (Connection established)\n```\n\n## Common Application Layer Protocols & Default Ports\n\n- HTTP: `80`\n- HTTPS: `443`\n- FTP: `21`\n- SSH: `22`\n- SMTP: `25`\n- DNS: `53`",
+      "quiz": {
+        "id": "quiz-net-3",
+        "question_zh": "TCP 與 UDP 最主要的差異是什麼？",
+        "question_en": "What is the primary difference between TCP and UDP?",
+        "options_zh": [
+          "TCP 速度比 UDP 快",
+          "UDP 只能在區域網路使用",
+          "TCP 保證資料送達並有重傳機制，UDP 則不保證",
+          "TCP 使用 UDP 的埠號範圍"
+        ],
+        "options_en": [
+          "TCP is faster than UDP",
+          "UDP can only be used on local networks",
+          "TCP guarantees delivery with retransmission; UDP does not",
+          "TCP uses the same port range as UDP"
+        ],
+        "correct": 2,
+        "points": 100,
+        "explanation_zh": "正確！TCP 透過確認（ACK）與重傳機制確保資料可靠送達；UDP 捨棄這些機制以換取更低的延遲與更快的傳輸速度。",
+        "explanation_en": "Correct! TCP ensures reliable delivery through acknowledgments (ACK) and retransmission. UDP sacrifices these guarantees for lower latency and faster transmission speed."
+      }
+    }
+  ]
+}

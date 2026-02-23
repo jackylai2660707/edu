@@ -1,0 +1,86 @@
+{
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "leaderboard": "Leaderboard",
+    "profile": "Profile",
+    "admin": "Admin Panel",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Login",
+    "username": "Username",
+    "password": "Password",
+    "loginButton": "Sign In",
+    "loginError": "Invalid username or password",
+    "welcome": "Welcome back"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "dashboard": "Analytics Dashboard",
+    "studentManagement": "Student Management",
+    "totalStudents": "Total Students",
+    "totalClasses": "Total Classes",
+    "avgProgress": "Avg Progress",
+    "topScore": "Top Score",
+    "createStudents": "Batch Create Students",
+    "deleteStudents": "Delete Students",
+    "classLabel": "Class",
+    "username": "Username",
+    "displayName": "Display Name",
+    "points": "Points",
+    "progress": "Progress",
+    "actions": "Actions",
+    "delete": "Delete",
+    "batchCreate": "Batch Create",
+    "prefix": "Username Prefix",
+    "count": "Count",
+    "defaultPassword": "Default Password",
+    "create": "Create",
+    "createSuccess": "Successfully created {count} student accounts",
+    "deleteConfirm": "Confirm delete this student?"
+  },
+  "student": {
+    "title": "Learning Dashboard",
+    "myProgress": "My Progress",
+    "myPoints": "My Points",
+    "myBadges": "My Badges",
+    "showcase": "Virtual Showcase",
+    "leaderboard": "Class Leaderboard",
+    "rank": "Rank",
+    "student": "Student",
+    "continueLearning": "Continue Learning",
+    "noProgress": "No learning progress yet"
+  },
+  "course": {
+    "title": "Course",
+    "lessons": "Lessons",
+    "quiz": "Quiz",
+    "submit": "Submit Answer",
+    "correct": "Correct!",
+    "wrong": "Wrong, try again",
+    "earnPoints": "Earned {points} points!",
+    "aiAssistant": "AI Smart Tutor",
+    "askQuestion": "Ask me anything...",
+    "send": "Send",
+    "complete": "Complete",
+    "next": "Next Lesson",
+    "prev": "Previous Lesson"
+  },
+  "badges": {
+    "firstLesson": "Beginner",
+    "perfectScore": "Perfect Score",
+    "speedLearner": "Speed Learner",
+    "consistent": "Consistent",
+    "topStudent": "Top Student"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "switchLang": "中文"
+  }
+}
